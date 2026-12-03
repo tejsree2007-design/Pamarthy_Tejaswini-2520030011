@@ -1,0 +1,151 @@
+import argparse
+import os
+
+import matplotlib.pyplot as plt
+import numpy as np
+import torch
+from transformers import AutoModel, AutoTokenizer
+
+
+OUTPUT_DIR = "outputs"
+
+
+def clean_token(token):
+    """Make model-specific token markers easier to read."""
+    return token.replace("Ġ", "").replace("Ċ", "\\n")
+
+
+def get_attention(model_name, text):
+    """Load a model and return its tokens and attention weights."""
+    tokenizer = AutoTokenizer.from_pretrained(model_name)
+    model = AutoModel.from_pretrained(
+        model_name,
+        output_attentions=True,
+        attn_implementation="eager"
+    ).eval()
+
+    inputs = tokenizer(text, return_tensors="pt")
+
+    # GPT-2 has no CLS token, so add its beginning-of-sequence token.
+    if "gpt2" in model_name.lower() and tokenizer.bos_token_id is not None:
+        bos = torch.tensor([[tokenizer.bos_token_id]])
+        inputs["input_ids"] = torch.cat(
+            [bos, inputs["input_ids"]], dim=1
+        )
+        inputs["attention_mask"] = torch.ones_like(inputs["input_ids"])
+
+    with torch.no_grad():
+        outputs = model(**inputs)
+
+    tokens = [
+        clean_token(token)
+        for token in tokenizer.convert_ids_to_tokens(inputs["input_ids"][0])
+    ]
+
+    # Shape: layers x heads x sequence length x sequence length
+    attention = torch.stack(outputs.attentions).squeeze(1).cpu().numpy()
+
+    return tokens, attention
+
+
+def causal_check(attention):
+    """Measure attention assigned to later tokens."""
+    sequence_length = attention.shape[-1]
+    upper_triangle = np.triu(
+        np.ones((sequence_length, sequence_length)), k=1
+    )
+    return float((attention * upper_triangle).sum() / attention.sum())
+
+
+def first_token_share(attention):
+    """Calculate the average attention assigned to the first token."""
+    return attention[..., 0].mean(axis=(1, 2))
+
+
+def find_word_token(tokens, word):
+    """Find the requested word in the token list."""
+    for index, token in enumerate(tokens):
+        if token.lower() == word.lower():
+            return index
+    return None
+
+
+def plot_comparison(results, layer, head):
+    """Save one graph comparing the selected attention heads."""
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+
+    for ax, (label, (tokens, attention)) in zip(axes, results.items()):
+        matrix = attention[layer, head]
+        ax.imshow(matrix, cmap="viridis", aspect="auto")
+        ax.set_xticks(range(len(tokens)))
+        ax.set_xticklabels(tokens, rotation=90, fontsize=8)
+        ax.set_yticks(range(len(tokens)))
+        ax.set_yticklabels(tokens, fontsize=8)
+        ax.set_title(f"{label} - Layer {layer}, Head {head}")
+        ax.set_xlabel("Key tokens")
+        ax.set_ylabel("Query tokens")
+
+    plt.tight_layout()
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    fig.savefig(os.path.join(OUTPUT_DIR, "attention_comparison.png"), dpi=150)
+    plt.close(fig)
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Compare attention patterns in BERT and GPT-2."
+    )
+    parser.add_argument(
+        "--text",
+        default="The cat sat on the mat because it was tired."
+    )
+    parser.add_argument("--layer", type=int, default=5)
+    parser.add_argument("--head", type=int, default=3)
+    args = parser.parse_args()
+
+    results = {}
+
+    for model_name, label in [
+        ("bert-base-uncased", "BERT"),
+        ("gpt2", "GPT-2")
+    ]:
+        print(f"\nLoading {label}...")
+        tokens, attention = get_attention(model_name, args.text)
+
+        number_of_layers, number_of_heads = attention.shape[:2]
+
+        if not 0 <= args.layer < number_of_layers:
+            raise ValueError(
+                f"Layer must be between 0 and {number_of_layers - 1}."
+            )
+        if not 0 <= args.head < number_of_heads:
+            raise ValueError(
+                f"Head must be between 0 and {number_of_heads - 1}."
+            )
+
+        results[label] = (tokens, attention)
+
+        print(f"{label} tokens: {tokens}")
+        print(f"Attention shape: {attention.shape}")
+        print(f"Attention mass above diagonal: {causal_check(attention):.4f}")
+        print(
+            "Mean attention to first token per layer:",
+            np.round(first_token_share(attention), 3)
+        )
+
+        word_index = find_word_token(tokens, "it")
+        if word_index is not None:
+            print(f"Attention from 'it' in {label}:")
+            for token, weight in zip(
+                tokens, attention[args.layer, args.head, word_index]
+            ):
+                print(f"  it -> {token:15s} {weight:.3f}")
+        else:
+            print(f"Word 'it' was not found as a separate token in {label}.")
+
+    plot_comparison(results, args.layer, args.head)
+    print(f"\nComparison graph saved in ./{OUTPUT_DIR}/attention_comparison.png")
+
+
+if __name__ == "__main__":
+    main()
