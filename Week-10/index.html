@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 10 - Transformer Comparison</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        h1 { color: #1e3a8a; }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin-top: 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+        button {
+            margin-top: 18px;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover { background: #1d4ed8; }
+        pre {
+            background: #f8fafc;
+            padding: 15px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>BERT vs DistilGPT-2 vs Flan-T5</h1>
+    <h3>Experiment 10 - Transformer Model Comparison</h3>
+
+    <label>BERT Sentence (include [MASK])</label>
+    <input id="bertText"
+           value="The data structure that uses LIFO order is a [MASK].">
+
+    <label>Question or Sentence</label>
+    <input id="text"
+           value="Which data structure uses LIFO order?">
+
+    <label>Optional Context</label>
+    <textarea id="context" rows="3"
+              placeholder="Enter additional context here"></textarea>
+
+    <button onclick="compareModels()">Compare Models</button>
+    <button onclick="runGolden()">Run Golden Evaluation</button>
+
+    <h3>Results</h3>
+    <pre id="output">Results will appear here.</pre>
+</div>
+
+<script>
+async function compareModels() {
+    const output = document.getElementById("output");
+    output.textContent = "Running model comparison...";
+
+    try {
+        const response = await fetch("/compare", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                bert_text: document.getElementById("bertText").value,
+                text: document.getElementById("text").value,
+                context: document.getElementById("context").value
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(JSON.stringify(data));
+        }
+
+        output.textContent = JSON.stringify(data, null, 2);
+    } catch (error) {
+        output.textContent = "Error: " + error.message;
+    }
+}
+
+async function runGolden() {
+    const output = document.getElementById("output");
+    output.textContent = "Running Golden Evaluation...";
+
+    try {
+        const response = await fetch("/golden");
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(JSON.stringify(data));
+        }
+
+        output.textContent = JSON.stringify(data, null, 2);
+    } catch (error) {
+        output.textContent = "Error: " + error.message;
+    }
+}
+</script>
+</body>
+</html>
