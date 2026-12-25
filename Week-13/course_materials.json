@@ -1,0 +1,110 @@
+{
+  "documents": [
+    {
+      "id": "D01",
+      "title": "Introduction to Artificial Intelligence",
+      "content": "Artificial intelligence is the field of computer science that develops systems able to perform tasks that normally require human intelligence. Examples include reasoning, learning, perception, and language understanding."
+    },
+    {
+      "id": "D02",
+      "title": "Machine Learning Fundamentals",
+      "content": "Machine learning is a branch of artificial intelligence in which algorithms learn patterns from data. Supervised learning uses labelled examples, while unsupervised learning discovers structure in unlabelled data."
+    },
+    {
+      "id": "D03",
+      "title": "Neural Networks",
+      "content": "A neural network is a machine learning model inspired by interconnected neurons. It contains input, hidden, and output layers. Weights and activation functions help the network learn complex patterns."
+    },
+    {
+      "id": "D04",
+      "title": "Deep Learning",
+      "content": "Deep learning uses neural networks with many hidden layers to learn representations from large datasets. Convolutional neural networks are often used for images, while recurrent networks and transformers process sequences."
+    },
+    {
+      "id": "D05",
+      "title": "Natural Language Processing",
+      "content": "Natural language processing enables computers to work with human language. Common tasks include text classification, translation, question answering, information retrieval, and summarization."
+    },
+    {
+      "id": "D06",
+      "title": "Text Preprocessing",
+      "content": "Text preprocessing prepares raw text for analysis. Common operations include lowercasing, tokenization, removing punctuation, stop-word removal, stemming, and lemmatization."
+    },
+    {
+      "id": "D07",
+      "title": "TF-IDF Retrieval",
+      "content": "Term Frequency Inverse Document Frequency represents documents using word weights. Term frequency measures how often a word appears in a document. Inverse document frequency reduces the weight of words common across many documents."
+    },
+    {
+      "id": "D08",
+      "title": "BM25 Ranking",
+      "content": "BM25 is a probabilistic ranking function used in search engines. It scores documents using query-term frequency, inverse document frequency, and document-length normalization."
+    },
+    {
+      "id": "D09",
+      "title": "Text Embeddings",
+      "content": "Text embeddings are dense numerical vectors that represent words, sentences, or passages. Semantic similarity can be estimated by comparing vectors, often with cosine similarity."
+    },
+    {
+      "id": "D10",
+      "title": "Sentence-Transformers",
+      "content": "Sentence-Transformers creates fixed-size vector representations for sentences and paragraphs. These embeddings capture semantic meaning and can retrieve passages that express an idea using different words."
+    },
+    {
+      "id": "D11",
+      "title": "Information Retrieval Evaluation",
+      "content": "Information retrieval systems can be evaluated using precision, recall, and mean reciprocal rank. Precision measures relevant results among retrieved results. Recall measures how many relevant items were retrieved."
+    },
+    {
+      "id": "D12",
+      "title": "Generative AI",
+      "content": "Generative artificial intelligence creates new content such as text, images, audio, and code. Large language models generate text by predicting likely next tokens based on context."
+    }
+  ],
+  "queries": [
+    {
+      "id": "Q01",
+      "query": "How do artificial intelligence systems perform human-like tasks?",
+      "relevant_doc_ids": [
+        "D01"
+      ]
+    },
+    {
+      "id": "Q02",
+      "query": "What are the layers and working parts of a neural network?",
+      "relevant_doc_ids": [
+        "D03",
+        "D04"
+      ]
+    },
+    {
+      "id": "Q03",
+      "query": "Explain how word importance is calculated for document search.",
+      "relevant_doc_ids": [
+        "D07"
+      ]
+    },
+    {
+      "id": "Q04",
+      "query": "How does a search engine rank documents using query terms?",
+      "relevant_doc_ids": [
+        "D08"
+      ]
+    },
+    {
+      "id": "Q05",
+      "query": "How can a computer find passages with similar meaning?",
+      "relevant_doc_ids": [
+        "D09",
+        "D10"
+      ]
+    },
+    {
+      "id": "Q06",
+      "query": "Which measures evaluate relevant search results?",
+      "relevant_doc_ids": [
+        "D11"
+      ]
+    }
+  ]
+}

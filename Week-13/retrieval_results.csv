@@ -1,0 +1,55 @@
+method,query_id,query,rank,document_id,document_title,score,relevant
+TF-IDF,Q01,How do artificial intelligence systems perform human-like tasks?,1,D01,Introduction to Artificial Intelligence,0.550582,True
+TF-IDF,Q01,How do artificial intelligence systems perform human-like tasks?,2,D05,Natural Language Processing,0.17194,False
+TF-IDF,Q01,How do artificial intelligence systems perform human-like tasks?,3,D12,Generative AI,0.130627,False
+TF-IDF,Q02,What are the layers and working parts of a neural network?,1,D03,Neural Networks,0.488282,True
+TF-IDF,Q02,What are the layers and working parts of a neural network?,2,D04,Deep Learning,0.281908,True
+TF-IDF,Q02,What are the layers and working parts of a neural network?,3,D02,Machine Learning Fundamentals,0.0,False
+TF-IDF,Q03,Explain how word importance is calculated for document search.,1,D07,TF-IDF Retrieval,0.383655,True
+TF-IDF,Q03,Explain how word importance is calculated for document search.,2,D08,BM25 Ranking,0.357979,False
+TF-IDF,Q03,Explain how word importance is calculated for document search.,3,D06,Text Preprocessing,0.114572,False
+TF-IDF,Q04,How does a search engine rank documents using query terms?,1,D08,BM25 Ranking,0.355376,True
+TF-IDF,Q04,How does a search engine rank documents using query terms?,2,D07,TF-IDF Retrieval,0.154816,False
+TF-IDF,Q04,How does a search engine rank documents using query terms?,3,D11,Information Retrieval Evaluation,0.129035,False
+TF-IDF,Q05,How can a computer find passages with similar meaning?,1,D10,Sentence-Transformers,0.253202,True
+TF-IDF,Q05,How can a computer find passages with similar meaning?,2,D01,Introduction to Artificial Intelligence,0.140737,False
+TF-IDF,Q05,How can a computer find passages with similar meaning?,3,D09,Text Embeddings,0.105101,True
+TF-IDF,Q06,Which measures evaluate relevant search results?,1,D11,Information Retrieval Evaluation,0.511741,True
+TF-IDF,Q06,Which measures evaluate relevant search results?,2,D08,BM25 Ranking,0.117697,False
+TF-IDF,Q06,Which measures evaluate relevant search results?,3,D07,TF-IDF Retrieval,0.062442,False
+BM25,Q01,How do artificial intelligence systems perform human-like tasks?,1,D01,Introduction to Artificial Intelligence,8.571196,True
+BM25,Q01,How do artificial intelligence systems perform human-like tasks?,2,D05,Natural Language Processing,3.111585,False
+BM25,Q01,How do artificial intelligence systems perform human-like tasks?,3,D11,Information Retrieval Evaluation,2.802951,False
+BM25,Q02,What are the layers and working parts of a neural network?,1,D03,Neural Networks,8.040419,True
+BM25,Q02,What are the layers and working parts of a neural network?,2,D04,Deep Learning,5.100058,True
+BM25,Q02,What are the layers and working parts of a neural network?,3,D07,TF-IDF Retrieval,2.644529,False
+BM25,Q03,Explain how word importance is calculated for document search.,1,D07,TF-IDF Retrieval,5.452678,True
+BM25,Q03,Explain how word importance is calculated for document search.,2,D08,BM25 Ranking,4.911325,False
+BM25,Q03,Explain how word importance is calculated for document search.,3,D06,Text Preprocessing,2.738835,False
+BM25,Q04,How does a search engine rank documents using query terms?,1,D08,BM25 Ranking,7.090914,True
+BM25,Q04,How does a search engine rank documents using query terms?,2,D07,TF-IDF Retrieval,4.613805,False
+BM25,Q04,How does a search engine rank documents using query terms?,3,D11,Information Retrieval Evaluation,4.011749,False
+BM25,Q05,How can a computer find passages with similar meaning?,1,D10,Sentence-Transformers,4.439184,True
+BM25,Q05,How can a computer find passages with similar meaning?,2,D09,Text Embeddings,3.589095,True
+BM25,Q05,How can a computer find passages with similar meaning?,3,D11,Information Retrieval Evaluation,2.376619,False
+BM25,Q06,Which measures evaluate relevant search results?,1,D11,Information Retrieval Evaluation,7.737249,True
+BM25,Q06,Which measures evaluate relevant search results?,2,D08,BM25 Ranking,2.130029,False
+BM25,Q06,Which measures evaluate relevant search results?,3,D02,Machine Learning Fundamentals,1.989179,False
+Sentence-Transformers,Q01,How do artificial intelligence systems perform human-like tasks?,1,D01,Introduction to Artificial Intelligence,0.675179,True
+Sentence-Transformers,Q01,How do artificial intelligence systems perform human-like tasks?,2,D05,Natural Language Processing,0.585728,False
+Sentence-Transformers,Q01,How do artificial intelligence systems perform human-like tasks?,3,D12,Generative AI,0.450621,False
+Sentence-Transformers,Q02,What are the layers and working parts of a neural network?,1,D03,Neural Networks,0.660199,True
+Sentence-Transformers,Q02,What are the layers and working parts of a neural network?,2,D04,Deep Learning,0.471889,True
+Sentence-Transformers,Q02,What are the layers and working parts of a neural network?,3,D01,Introduction to Artificial Intelligence,0.238468,False
+Sentence-Transformers,Q03,Explain how word importance is calculated for document search.,1,D11,Information Retrieval Evaluation,0.501985,False
+Sentence-Transformers,Q03,Explain how word importance is calculated for document search.,2,D09,Text Embeddings,0.457673,False
+Sentence-Transformers,Q03,Explain how word importance is calculated for document search.,3,D08,BM25 Ranking,0.455857,False
+Sentence-Transformers,Q04,How does a search engine rank documents using query terms?,1,D08,BM25 Ranking,0.594966,True
+Sentence-Transformers,Q04,How does a search engine rank documents using query terms?,2,D11,Information Retrieval Evaluation,0.544796,False
+Sentence-Transformers,Q04,How does a search engine rank documents using query terms?,3,D07,TF-IDF Retrieval,0.391299,False
+Sentence-Transformers,Q05,How can a computer find passages with similar meaning?,1,D05,Natural Language Processing,0.503798,False
+Sentence-Transformers,Q05,How can a computer find passages with similar meaning?,2,D09,Text Embeddings,0.499759,True
+Sentence-Transformers,Q05,How can a computer find passages with similar meaning?,3,D10,Sentence-Transformers,0.486955,True
+Sentence-Transformers,Q06,Which measures evaluate relevant search results?,1,D11,Information Retrieval Evaluation,0.600509,True
+Sentence-Transformers,Q06,Which measures evaluate relevant search results?,2,D08,BM25 Ranking,0.41939,False
+Sentence-Transformers,Q06,Which measures evaluate relevant search results?,3,D05,Natural Language Processing,0.228831,False
