@@ -1,0 +1,15 @@
+{
+  "description": "Replace these examples with questions based on your own Week 14-16 document collection. Do not treat placeholder cases as measured results.",
+  "cases": [
+    {
+      "id": "supported-1",
+      "question": "REPLACE_WITH_A_QUESTION_ANSWERABLE_FROM_YOUR_DOCUMENTS",
+      "expected_refusal": false
+    },
+    {
+      "id": "unsupported-1",
+      "question": "REPLACE_WITH_A_QUESTION_NOT_ANSWERED_BY_YOUR_DOCUMENTS",
+      "expected_refusal": true
+    }
+  ]
+}
